@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrology In Bharat - Your Path to Clarity</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Philosopher:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --color-primary: #732882;
+            --color-purple: #4c33bb;
+            --color-secondary: #daa23e;
+            --color-secondary-blue: #186593;
+            --color-text-dark: #0b2038;
+            --bg-black: #030303;
+            --color-text-light: #ffffff;
+            --color-text-gray: #454545;
+            --color-background-light: #ffffff;
+            --color-background-theme-light: #fff5e5;
+            --color-background-theme-medium: #ffe8c5;
+            --font-primary: "DM Sans", sans-serif;
+            --font-secondary: "Philosopher", serif;
+            --transition: all 0.3s ease;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ===== GLOBAL RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-background-light);
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-spacing {
+            padding: 80px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-purple));
+            color: var(--color-text-light);
+            box-shadow: 0 4px 15px rgba(115, 40, 130, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(115, 40, 130, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--color-secondary), #c49334);
+            color: var(--color-text-light);
+            box-shadow: 0 4px 15px rgba(218, 162, 62, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(218, 162, 62, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-primary);
+            color: var(--color-text-light);
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--color-background-theme-medium), var(--color-background-theme-light));
+            padding: 10px 24px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-tag img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .section-tag span {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--color-text-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-secondary);
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            color: var(--color-text-dark);
+            margin-top: 12px;
+            line-height: 1.3;
+        }
+
+        /* ===== MOBILE NAVIGATION ===== */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: var(--color-primary);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .mobile-menu-toggle span {
+            width: 24px;
+            height: 2px;
+            background: white;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* ===== HEADER SECTION ===== */
+        .header-section {
+            background: linear-gradient(135deg, #0a1929 0%, #1a2332 100%);
+            position: relative;
+            overflow: hidden;
+            color: var(--color-text-light);
+        }
+
+        .header-bg-container {
+            position: relative;
+            padding: 20px 0 80px;
+        }
+
+        .header-bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .header-top-bar {
+            background: linear-gradient(135deg, #d69839, #df9c37);
+            border-radius: 50px;
+            padding: 12px 24px;
+            max-width: 600px;
+            margin: 0 0 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--bg-black);
+            font-weight: 500;
+        }
+
+        .contact-icon {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0);
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-radius: 100px;
+            padding: 12px 30px;
+            margin-top: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 180px;
+            height: auto;
+        }
+
+        .main-nav ul {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .main-nav a {
+            color: var(--color-text-dark);
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            position: relative;
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: width 0.3s ease;
+        }
+
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+
+        .main-nav a img {
+            width: 12px;
+            height: 12px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-content {
+            padding-top: 60px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-text {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .hero-text h2 {
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--color-text-light);
+        }
+
+        .hero-text h2 .highlight {
+            color: var(--color-secondary);
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .hero-main-image {
+            width: 100%;
+            border-radius: 20px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .hero-main-image:hover {
+            transform: scale(1.02);
+        }
+
+        .hero-info-card {
+            background: linear-gradient(135deg, rgba(115, 40, 130, 0.9), rgba(76, 51, 187, 0.9));
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-info-card h3 {
+            font-size: clamp(32px, 4vw, 56px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--color-text-light);
+        }
+
+        .hero-info-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Decorative Elements */
+        .decorative-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .deco-middle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            opacity: 0.6;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .floating-deco-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 120px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(-50%); }
+            50% { transform: translateY(-60%); }
+        }
+
+        .fire-spinner-deco {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 180px;
+            opacity: 0.15;
+            animation: spin 15s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Cloud Animation */
+        .cloud-animation-container {
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 200%;
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            z-index: 2;
+            animation: moveClouds 20s linear infinite;
+        }
+
+        @keyframes moveClouds {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        .cloud-img {
+            height: 80%;
+            width: auto;
+            opacity: 0.5;
+            margin-right: 40px;
+            flex-shrink: 0;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            background: var(--color-background-light);
+        }
+
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .about-image {
+            width: 100%;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .about-image:hover {
+            transform: scale(1.05);
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .play-button img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .about-content h2 {
+            font-family: var(--font-secondary);
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            color: var(--color-text-dark);
+        }
+
+        .about-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--color-text-gray);
+            margin-bottom: 30px;
+        }
+
+        .experience-box {
+            background: linear-gradient(135deg, var(--color-background-theme-light), var(--color-background-theme-medium));
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .experience-counter {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .experience-counter h4 {
+            font-size: 56px;
+            font-weight: 900;
+            color: var(--color-primary);
+            line-height: 1;
+        }
+
+        .experience-text h6 {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--color-text-dark);
+        }
+
+        .about-actions {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .contact-icon-wrapper {
+            background: var(--color-background-theme-light);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon-wrapper img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .contact-info-text span {
+            display: block;
+            font-size: 14px;
+            color: var(--color-text-gray);
+            margin-bottom: 4px;
+        }
+
+        .contact-info-text h5 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-text-dark);
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services-section {
+            background: var(--color-background-theme-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-purple));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .service-card-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .service-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-card-image img {
+            transform: scale(1.1);
+        }
+
+        .service-card-title {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .service-card-title h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-text-dark);
+        }
+
+        /* ===== EXPERTS SECTION ===== */
+        .experts-section {
+            background: var(--color-background-light);
+        }
+
+        .experts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .expert-card {
+            background: linear-gradient(to bottom, var(--color-background-theme-light), white);
+            border: 2px solid var(--color-secondary);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .expert-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .expert-image-link {
+            display: block;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .expert-image-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .expert-card:hover .expert-image-link img {
+            transform: scale(1.1);
+        }
+
+        .expert-specialty {
+            margin-bottom: 8px;
+        }
+
+        .expert-specialty a {
+            font-size: 13px;
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .expert-info h4 a {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            margin: 8px 0;
+            display: block;
+        }
+
+        .expert-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .stars {
+            color: var(--color-secondary);
+            font-size: 18px;
+        }
+
+        .expert-experience {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-gray);
+        }
+
+        /* ===== CALCULATORS SECTION ===== */
+        .calculators-section {
+            background: var(--color-background-theme-light);
+        }
+
+        .calculators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .calculator-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            display: flex;
+            gap: 24px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            align-items: flex-start;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .calculator-icon {
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+            background: var(--color-background-theme-light);
+            border-radius: 16px;
+            padding: 12px;
+        }
+
+        .calculator-content h4 a {
+            font-family: var(--font-secondary);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .calculator-content p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--color-text-gray);
+            margin-bottom: 16px;
+        }
+
+        /* ===== COUNTER SECTION ===== */
+        .counter-section {
+            background: linear-gradient(135deg, #0a1929, #1a2332);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .counter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("images/038db094478b0bd3f06e849ad2a100d60c643478.png");
+            opacity: 0.1;
+        }
+
+        .counter-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .counter-item {
+            text-align: center;
+        }
+
+        .counter-circle {
+            background: linear-gradient(135deg, white, #f5f5f5);
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .counter-item:hover .counter-circle {
+            transform: scale(1.1);
+        }
+
+        .counter-circle h4 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--color-primary);
+            line-height: 1;
+        }
+
+        .counter-circle p {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-gray);
+            margin-top: 8px;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(115, 40, 130, 0.95), rgba(76, 51, 187, 0.95)), url("images/14072d80937246fb538c80b581562aed7786dcfd.png");
+            background-size: cover;
+            background-position: center;
+            color: var(--color-text-light);
+            text-align: center;
+        }
+
+        .cta-content h4 {
+            font-size: clamp(24px, 4vw, 36px);
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 24px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: linear-gradient(135deg, #0a1929, #1a2332);
+            color: var(--color-text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .footer-bg-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.2;
+        }
+
+        .footer-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-widget h5 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--color-secondary);
+        }
+
+        .footer-widget p {
+            font-size: 15px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .footer-logo-link {
+            display: inline-flex;
+            background: var(--color-primary);
+            padding: 16px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 50px;
+            font-size: 14px;
+        }
+
+        .newsletter-form button {
+            position: absolute;
+            right: 4px;
+            top: 4px;
+            height: calc(100% - 8px);
+            width: 50px;
+            background: var(--color-primary);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            opacity: 0.9;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--color-secondary);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            transform: translateY(-3px);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .section-spacing {
+                padding: 60px 0;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .main-header {
+                flex-wrap: wrap;
+                padding: 16px 20px;
+                border-radius: 24px;
+            }
+
+            .main-nav {
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            .main-nav.active {
+                max-height: 400px;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 16px;
+                padding: 20px 0;
+            }
+
+            .header-top-bar {
+                margin: 0 auto;
+                max-width: 100%;
+            }
+
+            .header-top-bar-content {
+                justify-content: center;
+                font-size: 12px;
+            }
+
+            .hero-text {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .section-spacing {
+                padding: 40px 0;
+            }
+
+            .section-header {
+                margin-bottom: 40px;
+            }
+
+            .about-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .experience-box {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .calculators-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .counter-grid {
+                gap: 30px;
+            }
+
+            .counter-circle {
+                width: 140px;
+                height: 140px;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .btn {
+                padding: 14px 24px;
+                font-size: 14px;
+            }
+
+            .logo-img {
+                width: 140px;
+            }
+
+            .hero-info-card {
+                padding: 24px;
+            }
+
+            .service-card-image {
+                height: 180px;
+            }
+
+            .expert-image-link {
+                width: 140px;
+                height: 140px;
+            }
+
+            .calculator-icon {
+                width: 60px;
+                height: 60px;
+            }
+
+            .counter-circle {
+                width: 120px;
+                height: 120px;
+            }
+
+            .counter-circle h4 {
+                font-size: 32px;
+            }
+        }
+
+        /* ===== FORM STYLES ===== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--color-text-dark);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid var(--color-background-theme-light);
+            background: var(--color-background-theme-light);
+            border-radius: 12px;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: white;
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        *:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER SECTION ===== -->
+    <header id="section-header" class="header-section">
+        <div class="header-bg-container">
+            <img src="images/slider-03.png" alt="" class="header-bg-img">
+            
+            <!-- Top Bar -->
+            <div class="container">
+                <div class="header-top-bar">
+                    <div class="header-top-bar-content">
+                        <div class="contact-item">
+                            <img src="images/1_1748.svg" alt="Clock icon" class="contact-icon">
+                            <span>Mon - Sat 8:00 - 6:30</span>
+                        </div>
+                        <div class="contact-item">
+                            <img src="images/1_1757.svg" alt="Mail icon" class="contact-icon">
+                            <span>info@example.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Navigation -->
+            <div class="container">
+                <div class="main-header">
+                    <a href="#" class="logo-link">
+                        <img src="images/aib-logo.png" alt="Astrology In Bharat" class="logo-img">
+                    </a>
+                    
+                    <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="#section-header">Home</a></li>
+                            <li><a href="#section-about">About</a></li>
+                            <li><a href="#section-services">Services</a></li>
+                            <li><a href="#section-experts">Experts</a></li>
+                            <li><a href="#section-footer">Contact</a></li>
+                        </ul>
+                    </nav>
+
+                    <a href="#" class="btn btn-primary">Book Appointment</a>
+                </div>
+            </div>
+
+            <!-- Hero Content -->
+            <div class="hero-content container">
+                <div class="hero-text">
+                    <h2>Ask One <span id="element" class="highlight"></span></h2>
+                    <a href="#" class="btn btn-secondary">Register Now</a>
+                </div>
+
+                <div class="hero-grid">
+                    <div>
+                        <img src="images/hero-image.png" alt="Numerology consultation" class="hero-main-image">
+                    </div>
+                    <div>
+                        <div class="hero-info-card">
+                            <h3>Life Numbers</h3>
+                            <p>Understand repeating numbers and angel numbers that appear in your life. Discover the hidden patterns that guide your destiny.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative Elements -->
+            <div class="decorative-elements">
+                <img src="images/a2e049c9ca9aaa90eae99fa8168ea72528ddfe83.png" alt="" class="deco-middle">
+                <img src="images/bb29e7d7c6140ab13298986bd288ce3fb5d5d419.png" alt="" class="floating-deco-image">
+            </div>
+            <img src="images/spinner.png" alt="" class="fire-spinner-deco">
+
+            <!-- Cloud Animation -->
+            <div class="cloud-animation-container">
+                <img src="images/cloud1.png" alt="" class="cloud-img">
+                <img src="images/cloud2.png" alt="" class="cloud-img">
+                <img src="images/cloud3.png" alt="" class="cloud-img">
+                <img src="images/cloud4.png" alt="" class="cloud-img">
+                <img src="images/cloud5.png" alt="" class="cloud-img">
+                <img src="images/cloud1.png" alt="" class="cloud-img">
+                <img src="images/cloud2.png" alt="" class="cloud-img">
+                <img src="images/cloud3.png" alt="" class="cloud-img">
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="section-about" class="about-section section-spacing">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-image-column">
+                    <div class="about-image-container">
+                        <img src="images/7ab5c8c1c97e2b10ca1ea7071e25ba10f866b39f.png" alt="Numerology expert" class="about-image">
+                        <a href="#" class="play-button" aria-label="Play video">
+                            <img src="images/1_29.svg" alt="Play">
+                        </a>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <div class="section-tag">
+                        <img src="images/4b2d7ad790b0a2328ce3d4edc914f803b65d2be9.png" alt="">
+                        <span>About Us</span>
+                    </div>
+                    <h2>Numerology is just a finger pointing at reality</h2>
+                    <p>Numerology is a guiding light that points towards the truth of your life. Like a finger showing you the path, it helps you see the patterns and possibilities that already exist. By understanding the hidden patterns in your numbers, you gain clarity, confidence, and the wisdom to make the right choices.</p>
+                    
+                    <div class="experience-box">
+                        <div class="experience-counter">
+                            <h4>24</h4>
+                        </div>
+                        <div class="experience-text">
+                            <h6>Years Of Numerology Experience</h6>
+                        </div>
+                    </div>
+
+                    <div class="about-actions">
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                        <div class="contact-info">
+                            <div class="contact-icon-wrapper">
+                                <img src="images/eb7715bfa1d45089bfcebeecc58ba9ce480aa2cd.png" alt="Phone">
+                            </div>
+                            <div class="contact-info-text">
+                                <span>Talk To Numerologists</span>
+                                <h5>+91 7728019990</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section id="section-services" class="services-section section-spacing">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">
+                    <img src="images/4b2d7ad790b0a2328ce3d4edc914f803b65d2be9.png" alt="">
+                    <span>Services</span>
+                </div>
+                <h2>Top Numerology Services for You</h2>
+            </div>
+
+            <div class="services-grid">
+                <a href="#" class="service-card">
+                    <div class="service-card-image">
+                        <img src="images/82ad64a483044567cbc4987c95f984fe264bd929.png" alt="Career Numerology">
+                    </div>
+                    <div class="service-card-title">
+                        <h3>Career Numerology</h3>
+                    </div>
+                </a>
+
+                <a href="#" class="service-card">
+                    <div class="service-card-image">
+                        <img src="images/81e63e22a4f8a1e282ec9869aae7c0a0e2e37815.png" alt="Life Path Number">
+                    </div>
+                    <div class="service-card-title">
+                        <h3>Life Path Number</h3>
+                    </div>
+                </a>
+
+                <a href="#" class="service-card">
+                    <div class="service-card-image">
+                        <img src="images/2d9d736fcb63fb481250d90167a54a47359a0420.png" alt="Lal Kitab Remedies">
+                    </div>
+                    <div class="service-card-title">
+                        <h3>Lal Kitab Remedies</h3>
+                    </div>
+                </a>
+
+                <a href="#" class="service-card">
+                    <div class="service-card-image">
+                        <img src="images/518c15dee36d6a9baa461e5b151d6ed8652542ed.png" alt="Zodiac Traits">
+                    </div>
+                    <div class="service-card-title">
+                        <h3>Zodiac Sign Traits</h3>
+                    </div>
+                </a>
+
+                <a href="#" class="service-card">
+                    <div class="service-card-image">
+                        <img src="images/6ffcc25c01ebbbee41ad3501d35b1fb36e1066fa.png" alt="Shubh Muhurat">
+                    </div>
+                    <div class="service-card-title">
+                        <h3>Shubh Muhurat</h3>
+                    </div>
+                </a>
+
+                <a href="#" class="service-card">
+                    <div class="service-card-image">
+                        <img src="images/875de1b2a2e76af8b731053d18c8576f511afc4f.png" alt="Divine Numbers">
+                    </div>
+                    <div class="service-card-title">
+                        <h3>Book of Divine Numbers</h3>
+                    </div>
+                </a>
+
+                <a href="#" class="service-card">
+                    <div class="service-card-image">
+                        <img src="images/464c0312f04a4ec320e58726e89c5a5fd340d4cc.png" alt="Business Numerology">
+                    </div>
+                    <div class="service-card-title">
+                        <h3>Business Numerology</h3>
+                    </div>
+                </a>
+
+                <a href="#" class="service-card">
+                    <div class="service-card-image">
+                        <img src="images/2e5978ab20278bc825735a4842c03766db97a41c.png" alt="Lucky Bracelet">
+                    </div>
+                    <div class="service-card-title">
+                        <h3>Lucky Bracelet</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EXPERTS SECTION ===== -->
+    <section id="section-experts" class="experts-section section-spacing">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">
+                    <img src="images/4b2d7ad790b0a2328ce3d4edc914f803b65d2be9.png" alt="">
+                    <span>Numerologists</span>
+                </div>
+                <h2>Our Expert Numerologists</h2>
+            </div>
+
+            <div class="experts-grid">
+                <div class="expert-card">
+                    <a href="#" class="expert-image-link">
+                        <img src="images/a9f8d6e4d1414448771d9dd46c3711c6ed8f4701.png" alt="Poulami Banerjee">
+                    </a>
+                    <div class="expert-info">
+                        <div class="expert-specialty">
+                            <a href="#">Wealth and Health</a>
+                        </div>
+                        <h4><a href="#">Poulami Banerjee</a></h4>
+                        <div class="expert-rating">
+                            <div class="stars">★★★★★</div>
+                            <span>5 / 5</span>
+                        </div>
+                        <p class="expert-experience">Exp. 15 Years</p>
+                    </div>
+                </div>
+
+                <div class="expert-card">
+                    <a href="#" class="expert-image-link">
+                        <img src="images/fc943308632c9a8eb82d33c9faa91a5cdfd2f105.png" alt="Rajat Nayar">
+                    </a>
+                    <div class="expert-info">
+                        <div class="expert-specialty">
+                            <a href="#">Vastu</a>, <a href="#">Remedies</a>
+                        </div>
+                        <h4><a href="#">Rajat Nayar</a></h4>
+                        <div class="expert-rating">
+                            <div class="stars">★★★★☆</div>
+                            <span>4 / 5</span>
+                        </div>
+                        <p class="expert-experience">Exp. 7 Years</p>
+                    </div>
+                </div>
+
+                <div class="expert-card">
+                    <a href="#" class="expert-image-link">
+                        <img src="images/acb1007d837c8a5822e61ac495818e19ee73bde5.png" alt="Shivani Sharma">
+                    </a>
+                    <div class="expert-info">
+                        <div class="expert-specialty">
+                            <a href="#">Marriage</a>, <a href="#">Wealth</a>
+                        </div>
+                        <h4><a href="#">Shivani Sharma</a></h4>
+                        <div class="expert-rating">
+                            <div class="stars">★★★★★</div>
+                            <span>5 / 5</span>
+                        </div>
+                        <p class="expert-experience">Exp. 13 Years</p>
+                    </div>
+                </div>
+
+                <div class="expert-card">
+                    <a href="#" class="expert-image-link">
+                        <img src="images/97309419c9090da20bb0eb0c775eb146d2ac1ff2.png" alt="Sanjay B Jumaani">
+                    </a>
+                    <div class="expert-info">
+                        <div class="expert-specialty">
+                            <a href="#">Numerology</a>, <a href="#">Predictions</a>
+                        </div>
+                        <h4><a href="#">Sanjay B Jumaani</a></h4>
+                        <div class="expert-rating">
+                            <div class="stars">★★★★★</div>
+                            <span>5 / 5</span>
+                        </div>
+                        <p class="expert-experience">Exp. 12 Years</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CALCULATORS SECTION ===== -->
+    <section id="section-calculators" class="calculators-section section-spacing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Free Calculators</h2>
+            </div>
+
+            <div class="calculators-grid">
+                <div class="calculator-card">
+                    <img src="images/987e8ea173df1db0db62c00deaa5f9b1f1d7b6da.png" alt="Life Path" class="calculator-icon">
+                    <div class="calculator-content">
+                        <h4><a href="#">Free Life Path Match</a></h4>
+                        <p>Reveals your core personality, natural strengths, challenges, and spiritual purpose.</p>
+                        <a href="#" class="btn btn-primary">Get it Now</a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <img src="images/2940653b3ab5977a5e5aa12dc971ee0aa994d547.png" alt="Destiny Number" class="calculator-icon">
+                    <div class="calculator-content">
+                        <h4><a href="#">Free Destiny Number</a></h4>
+                        <p>Describes your true purpose and natural abilities in numerology.</p>
+                        <a href="#" class="btn btn-primary">Get it Now</a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <img src="images/bc0059c9c6117added39727f572efc181003f93d.png" alt="Love Numerology" class="calculator-icon">
+                    <div class="calculator-content">
+                        <h4><a href="#">Free Love & Relationship</a></h4>
+                        <p>Uses your birth date and name numbers to understand compatibility.</p>
+                        <a href="#" class="btn btn-primary">Get it Now</a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <img src="images/40f162e079cafd61f47edd020a31c8cf2b602d73.png" alt="Soul Urge" class="calculator-icon">
+                    <div class="calculator-content">
+                        <h4><a href="#">Free Expression & Soul Urge</a></h4>
+                        <p>Reveals your deepest inner needs, desires, and motivations.</p>
+                        <a href="#" class="btn btn-primary">Get it Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== COUNTER SECTION ===== -->
+    <section id="section-counter" class="counter-section section-spacing">
+        <div class="container">
+            <div class="counter-grid">
+                <div class="counter-item">
+                    <div class="counter-circle">
+                        <h4>33</h4>
+                        <p>Destiny Digits</p>
+                    </div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-circle">
+                        <h4>69</h4>
+                        <p>Numerologists</p>
+                    </div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-circle">
+                        <h4>89</h4>
+                        <p>Life Numbers</p>
+                    </div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-circle">
+                        <h4>97</h4>
+                        <p>Mystic Insights</p>
+                    </div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-circle">
+                        <h4>120</h4>
+                        <p>Calculations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section id="section-cta" class="cta-section section-spacing">
+        <div class="container">
+            <div class="cta-content">
+                <h4>Have Specific Questions in Mind? Talk to our Expert Numerologists Today</h4>
+                <a href="#" class="btn btn-secondary">Connect Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="section-footer" class="site-footer section-spacing">
+        <div class="footer-bg">
+            <img src="images/27ba1aab7bd648781543f473502f7e0fc8b35257.png" alt="" class="footer-bg-image">
+        </div>
+        <div class="container footer-container">
+            <div class="footer-main">
+                <div class="footer-widget">
+                    <a href="#" class="footer-logo-link">
+                        <img src="images/e6de7e37432080e736f95384356c4e0fa05cc2c6.png" alt="Astrology In Bharat">
+                    </a>
+                    <h5>Numerology Consultation</h5>
+                    <p>Discover what your numbers say about you. Get a personalized numerology reading today.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit" aria-label="Subscribe">
+                            <img src="images/1_1584.svg" alt="Send">
+                        </button>
+                    </form>
+                    <p>We Are Here To Help You</p>
+                </div>
+
+                <div class="footer-widget">
+                    <h5>Important Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Kundli</a></li>
+                        <li><a href="#">Numerologists</a></li>
+                        <li><a href="#">Horoscope</a></li>
+                        <li><a href="#">Panchang</a></li>
+                        <li><a href="#">Booking</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Career Numerology</a></li>
+                        <li><a href="#">Life Path Number</a></li>
+                        <li><a href="#">Business Numerology</a></li>
+                        <li><a href="#">Kundali Matching</a></li>
+                        <li><a href="#">Vastu Consultation</a></li>
+                        <li><a href="#">Tarot Reading</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget">
+                    <h5>Contact Us</h5>
+                    <p><strong>Phone:</strong> +91 7728019990</p>
+                    <p><strong>Email:</strong> info@example.com</p>
+                    <p><strong>Hours:</strong> Mon - Sat 8:00 - 6:30</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright © 2025 Astrology In Bharat. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><img src="images/1_1545.svg" alt="Facebook"></a>
+                    <a href="#" aria-label="Twitter"><img src="images/1_1550.svg" alt="Twitter"></a>
+                    <a href="#" aria-label="LinkedIn"><img src="images/1_1555.svg" alt="LinkedIn"></a>
+                    <a href="#" aria-label="Instagram"><img src="images/1_1560.svg" alt="Instagram"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script>
+        // Typed.js initialization
+        new Typed("#element", {
+            strings: ["Free Question!", "Paid Question!", "Full Report!"],
+            typeSpeed: 100,
+            backSpeed: 50,
+            loop: true
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.querySelector('.main-nav').classList.toggle('active');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        // Close mobile menu if open
+                        document.querySelector('.main-nav').classList.remove('active');
+                        document.querySelector('.mobile-menu-toggle').classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        let lastScroll = 0;
+        const header = document.querySelector('.main-header');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.2)';
+            } else {
+                header.style.boxShadow = '0 8px 30px rgba(0,0,0,0.15)';
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Animate on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.service-card, .expert-card, .calculator-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Counter animation
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        };
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target.querySelector('h4');
+                    const target = parseInt(counter.textContent);
+                    counter.textContent = '0';
+                    animateCounter(counter, target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter-item').forEach(item => {
+            counterObserver.observe(item);
+        });
+
+        // Form validation
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = form.querySelector('input[type="email"]');
+                if (email && email.value) {
+                    alert('Thank you for subscribing! We will be in touch soon.');
+                    email.value = '';
+                }
+            });
+        });
+
+        // Lazy loading images
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        img.classList.add('loaded');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+
+        // Add active state to navigation based on scroll position
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.main-nav a[href^="#"]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Performance: Debounce scroll events
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+            if (scrollTimeout) {
+                window.cancelAnimationFrame(scrollTimeout);
+            }
+            scrollTimeout = window.requestAnimationFrame(() => {
+                // Scroll handling code here
+            });
+        }, { passive: true });
+
+        // Add ripple effect to buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+
+                this.appendChild(ripple);
+
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Accessibility: Keyboard navigation improvements
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const nav = document.querySelector('.main-nav');
+                const toggle = document.querySelector('.mobile-menu-toggle');
+                if (nav.classList.contains('active')) {
+                    nav.classList.remove('active');
+                    toggle.classList.remove('active');
+                }
+            }
+        });
+
+        // Focus trap for mobile menu
+        const focusableElements = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+        const modal = document.querySelector('.main-nav');
+        const firstFocusableElement = modal?.querySelectorAll(focusableElements)[0];
+        const focusableContent = modal?.querySelectorAll(focusableElements);
+        const lastFocusableElement = focusableContent ? focusableContent[focusableContent.length - 1] : null;
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab' && modal?.classList.contains('active')) {
+                if (e.shiftKey) {
+                    if (document.activeElement === firstFocusableElement) {
+                        lastFocusableElement?.focus();
+                        e.preventDefault();
+                    }
+                } else {
+                    if (document.activeElement === lastFocusableElement) {
+                        firstFocusableElement?.focus();
+                        e.preventDefault();
+                    }
+                }
+            }
+        });
+
+        // Preload critical images
+        const preloadImages = [
+            'images/slider-03.png',
+            'images/hero-image.png',
+            'images/aib-logo.png'
+        ];
+
+        preloadImages.forEach(src => {
+            const link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'image';
+            link.href = src;
+            document.head.appendChild(link);
+        });
+
+        // Service Worker for offline capability (optional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Uncomment to enable service worker
+                // navigator.serviceWorker.register('/sw.js');
+            });
+        }
+
+        console.log('🎨 Astrology In Bharat - Website Loaded Successfully');
+        console.log('✨ Enhanced with modern UI/UX practices');
+    </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+/* Cloud-animation CSS */
+
+.header-bg-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.cloud-animation-container {
+  position: absolute;
+  bottom: 0;
+
+  left: -100%;
+  width: 200%;
+  height: 150px;
+  display: flex;
+
+  align-items: flex-end;
+  z-index: 10;
+
+  animation: moveCloudsRight 15s linear infinite;
+}
+
+.cloud-animation-container .cloud-img {
+  width: auto;
+  object-fit: contain;
+  opacity: 0.7;
+  margin-right: 30px;
+  flex-shrink: 0;
+}
+
+.cloud-animation-container .cloud-1,
+.cloud-animation-container .cloud-1-dup {
+  height: 100%;
+}
+
+.cloud-animation-container .cloud-2,
+.cloud-animation-container .cloud-2-dup {
+  height: 80%;
+}
+.cloud-animation-container .cloud-3,
+.cloud-animation-container .cloud-3-dup {
+  height: 90%;
+}
+.cloud-animation-container .cloud-4,
+.cloud-animation-container .cloud-4-dup {
+  height: 110%;
+}
+.cloud-animation-container .cloud-5,
+.cloud-animation-container .cloud-5-dup {
+  height: 100%;
+}
+
+@keyframes moveCloudsRight {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100vw);
+  }
+}
+
+/* Hero-right decoration image */
+
+.floating-deco-image {
+  position: absolute;
+  right: 0%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 150px;
+  height: auto;
+  z-index: 15;
+  animation: floatUpAndDown 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatUpAndDown {
+  0% {
+    transform: translateY(-60%);
+  }
+  100% {
+    transform: translateY(-70%);
+  }
+}
+
+/* Fire Spinner Animation */
+.fire-spinner-deco {
+  position: absolute;
+  top: 19px;
+  left: 18px;
+  width: 230px;
+  opacity: 0.19;
+  height: auto;
+  z-index: 0;
+  animation: spin 15s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

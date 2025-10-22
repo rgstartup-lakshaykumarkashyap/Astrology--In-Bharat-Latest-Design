@@ -1,0 +1,53 @@
+:root {
+  --color-primary: #732882;
+  --color-purple: #4c33bb;
+  --color-secondary: #daa23e;
+  --color-secondary-blue: #186593;
+  --color-text-dark: #0b2038;
+  --bg-black: #030303;
+  --color-text-light: #ffffff;
+  --color-text-gray: #454545;
+  --color-background-light: #ffffff;
+  --color-background-theme-light: #fff5e5;
+  --color-background-theme-medium: #ffe8c5;
+  --font-primary: "DM Sans", sans-serif;
+  --font-secondary: "Philosopher", serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary) !important;
+  background-color: var(--color-background-light);
+  color: var(--color-text-dark);
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none !important;
+  color: inherit;
+}
+
+ul {
+  list-style: none !important;
+  margin: 0 !important;
+}
